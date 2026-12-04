@@ -1,10 +1,12 @@
 name: probe
 
-# Checks the site every hour and saves the results on the `data` branch.
+# Checks the site every 15 minutes and saves the results on the `data` branch.
+# GitHub starts only some scheduled slots (measured Oct 30 to Dec 3, 2026: about 3 of 24
+# hourly slots a day), so the schedule asks four times an hour to get more runs through.
 # Rules and file formats: docs/DATA_FORMATS.md.
 on:
   schedule:
-    - cron: '17 * * * *'  # hourly at :17 UTC; off the top of the hour, when GitHub's scheduler is busiest
+    - cron: '7,22,37,52 * * * *'  # every 15 minutes UTC; off the top of the hour, when GitHub's scheduler is busiest
   workflow_dispatch:
 
 permissions:

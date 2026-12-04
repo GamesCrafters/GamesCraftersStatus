@@ -33,7 +33,7 @@ Kept from before: GitHub Actions on a public repo, JSON files on a `data` branch
 ## 3. Architecture
 
 ```
- GitHub Actions (hourly)               nyc.cs.berkeley.edu (unchanged for v1)
+ GitHub Actions (every 15 min)        nyc.cs.berkeley.edu (unchanged for v1)
  ┌──────────────────────────┐          ┌───────────────────────────────────────────┐
  │ prober (Python)          │─ HTTPS ─▶│ nginx                                     │
  │  - GET /uni/ + its JS    │          │  ├─ /uni/        GamesmanUni (static SPA)  │
@@ -84,14 +84,14 @@ Seven components, in three groups. Ids are permanent.
 
 URL form: `/universal/v1/<game>/<variant>/positions/?p=<url-encoded position>`. Canaries live in the prober config, not in code, so they can be changed without touching logic. If a canary game is ever removed or re-solved on purpose, update the config in the same PR.
 
-**Load on nyc:** 7 to 8 small GETs an hour (a few more on a retry), under 200 a day. Negligible.
+**Load on nyc:** 7 to 8 small GETs per run (a few more on a retry). Even if GitHub started every 15-minute slot, that is under 800 a day. Negligible.
 
 ## 5. Status rules
 
 - **down:** no response, timeout (60 s), non-2xx, unparseable body, or a wrong answer (canary mismatch, empty instructions, missing marker).
 - **degraded:** the answer is correct but latency is above the component's threshold. Starting threshold is **30,000 ms** for every component, and anything over a minute is down. This is deliberately very loose: usage is a handful of users at a time, so a slow solver is fine, and only an extremely slow answer should turn yellow. (Idle latency is 40–300 ms.) Tune after burn-in.
 - **ok:** otherwise.
-- **Schedule and retry:** the prober runs **hourly**. If a component is not `ok`, it is re-checked once, 90 s later, in the same run, and the retry result is what gets recorded, so one blip never reaches the page and a real problem is confirmed within a single run (about an hour after it starts at worst). Table of outcomes in DATA_FORMATS.md. A club-level site with few users does not need faster, and 3–5 checks a day would be too sparse to be useful (outages could fall between checks, history would be thin).
+- **Schedule and retry:** the prober is scheduled **every 15 minutes**. (It was hourly until 2026-12-03. Measured Oct 30 to Dec 3: GitHub started only about 3 of the 24 hourly slots a day, with a median gap of 7 hours, so the schedule now asks four times as often to get more runs through.) If a component is not `ok`, it is re-checked once, 90 s later, in the same run, and the retry result is what gets recorded, so one blip never reaches the page and a real problem is confirmed within a single run (as soon as the next run starts). Table of outcomes in DATA_FORMATS.md. A club-level site with few users does not need faster, and 3–5 checks a day would be too sparse to be useful (outages could fall between checks, history would be thin).
 - **No data is never down.** Skipped or delayed GitHub runs show as gray and are left out of uptime.
 - **If nyc is entirely unreachable,** every component is `down` with its own real reason (e.g. `ConnectTimeout`). No separate "unknown" state.
 - **overall** = the worst status of any component.
@@ -105,13 +105,13 @@ URL form: `/universal/v1/<game>/<variant>/positions/?p=<url-encoded position>`. 
 
 ### Layout (top to bottom)
 Compact: only the overall status and one line per component show at first; a row unfolds its history and details when clicked (design "C2", chosen 2026-10-30; header design "H2", status as the headline).
-1. **Title and note:** "System status", with "Live status of GamesCrafters services, checked every hour. Times are in UTC." under it. (What gray means is in each bar's tooltip: "no data".)
-2. **Header (H2):** a small "SYSTEM STATUS" label with "Last checked 3 min ago" on the right, then the overall status as a large headline with a status dot, the stale warning (when stale), the subtitle, and the "Couldn't refresh" notice (when a refresh failed). Partial and major outage look the same apart from the words. Overall status: a status dot and "All systems operational" / "Some systems degraded" / "Partial outage" / "Major outage". Major means people can't use the site at all: the Website or the Universal Web API is down, or all four solvers are down; anything less that is down is partial. The data keeps a single `down`; both pages derive the label from the components. The banner also shows "Last checked 3 min ago" from `updatedAt`. If `updatedAt` is more than 5 hours old (about four skipped runs in a row; GitHub sometimes skips scheduled runs), the banner turns dashed and neutral and says "Status data may be stale".
+1. **Title and note:** "System status", with "This page shows the live status of GamesCrafters services, checked automatically throughout the day. Times are in UTC." under it. (What gray means is in each bar's tooltip: "no data".)
+2. **Header (H2):** a small "SYSTEM STATUS" label with "Last checked 3 min ago" on the right, then the overall status as a large headline with a status dot, the stale warning (when stale), the subtitle, and the "Couldn't refresh" notice (when a refresh failed). Partial and major outage look the same apart from the words. Overall status: a status dot and "All systems operational" / "Some systems degraded" / "Partial outage" / "Major outage". Major means people can't use the site at all: the Website or the Universal Web API is down, or all four solvers are down; anything less that is down is partial. The data keeps a single `down`; both pages derive the label from the components. The banner also shows "Last checked 3 min ago" from `updatedAt`. If `updatedAt` is more than 12 hours old (raised from 5 on 2026-12-03: with GitHub starting only a few scheduled runs a day, 93 of 109 gaps between runs were longer than 5 hours, and only 5 were longer than 12), the banner turns dashed and neutral and says "Status data may be stale".
 3. **Components:** one bordered list with group labels (Website, API, Solvers). Each component is one row (a button): name, the reason under it when not ok, and a dot plus the status word. Rows that are not ok start open, others closed; a click toggles a row, and that choice is kept across refreshes. An open row shows:
    - 90 daily bars (oldest left, today right) colored by the day's worst status, gray for no data. Hover, tap or arrow keys show a tooltip with the date, uptime % and counts.
    - a legend line "90 days ago ── 99.8% uptime ── Today",
    - details, in a soft box with labels on the left: status and since, latency now, last checked, and last failure time and reason ("None recorded" if there was none). Last failure is always shown, even when it is the current problem, so the box always has the same four lines.
-4. **Latency (daily p95):** a collapsed row. Open, it shows text tabs to choose a component and a card with that component's name and latency now, then the chart: daily p95 over 90 days, drawn in the theme's text color on a log scale (100 ms to 60 s) with the 30 s degraded line; days without data break the line. Hover, tap or arrow keys read out a day, and a table view lists every day. One line at a time because seven colored lines cannot stay readable on all ten theme backgrounds.
+4. **Latency (daily p95):** a collapsed row. Open, it shows text tabs (All first, then each component) and a card with the chosen component's name and latency now, then the chart: daily p95 over 90 days (30 on phones) on a log scale (100 ms to 60 s) with the 30 s degraded line; days without data break the line. One component is drawn in the theme's text color. **All** overlays every component in its own color (a colour-blind-safe categorical set, light steps on the light theme, dark steps on the others) with a legend showing each component's latest latency; hover, tap or the arrow keys read out a day, listing every component's p95 for that day. Colors alone are not relied on: names appear in the legend and the day readout. There is no table view.
 5. **Links:** the fallback page and the repo.
 
 ### Behavior
@@ -137,7 +137,7 @@ The data contract is in [DATA_FORMATS.md](DATA_FORMATS.md). In short:
 
 ## 8. Operations
 
-- **Workflows:** `probe.yml` (cron `17 * * * *`, hourly at :17, plus manual trigger; off the top of the hour, when GitHub's scheduler is busiest and runs are more often late or skipped) and `cleanup.yml` (daily at 03:17 UTC, deletes raw files older than 30 days). Both use the same `concurrency` group so they never push at the same time. Pushes retry with `git pull --rebase`.
+- **Workflows:** `probe.yml` (cron `7,22,37,52 * * * *`, every 15 minutes, plus manual trigger; off the top of the hour, when GitHub's scheduler is busiest and runs are more often late or skipped) and `cleanup.yml` (daily at 03:17 UTC, deletes raw files older than 30 days). Both use the same `concurrency` group so they never push at the same time. Pushes retry with `git pull --rebase`.
 - **Repo:** public, so Actions minutes are free (a private repo would use its free minutes up faster).
 - **60-day auto-disable:** GitHub disables cron in public repos after 60 days without repo activity. Data commits should count. Verify during burn-in, and add a monthly keepalive as a safety net.
 - **Data branch growth:** about 300 small commits a day. Squash the `data` branch history yearly if clone size matters (the page only reads the latest files).

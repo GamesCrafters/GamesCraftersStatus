@@ -9,7 +9,7 @@ A service is healthy when it **returns the right answer**, not when its process 
 ## The three layers
 
 ```
- Prober (GitHub Actions, hourly, outside nyc)   "does it work for a user?"
+ Prober (GitHub Actions, every 15 min, outside nyc)   "does it work for a user?"
     checks: website, API, instructions, 4 solver canaries (public URLs)
         │ HTTPS
         ▼
@@ -60,7 +60,7 @@ A canary passes when `positionValue` and `remoteness` match and `moves` is non-e
 
 ## What the prober does
 
-Runs hourly (GitHub Actions). Checks seven components one at a time (in parallel they slow each other down and inflate the latency numbers): `frontend`, `api`, `instructions`, and the four solvers. If any component is not `ok`, it re-checks only those after 90 s, in the same run, and records the retry's result. So one bad check never reaches the page, and a real problem is confirmed within a single run. Full rules and the outcome table are in DATA_FORMATS.md (section 2).
+Scheduled every 15 minutes (GitHub Actions; GitHub starts only some of the slots). Checks seven components one at a time (in parallel they slow each other down and inflate the latency numbers): `frontend`, `api`, `instructions`, and the four solvers. If any component is not `ok`, it re-checks only those after 90 s, in the same run, and records the retry's result. So one bad check never reaches the page, and a real problem is confirmed within a single run. Full rules and the outcome table are in DATA_FORMATS.md (section 2).
 
 ## UWAPI `GET /health/`
 
@@ -118,5 +118,5 @@ On nyc: `curl -s http://localhost:8083/health` (and 8084, 9001, 9004).
 
 - One canary per solver catches "this solver cannot serve data", not "game X is broken while the canary game is fine". Per-game coverage is a later nightly job (PLAN.md 5.4).
 - From outside, "nyc is down" and "the route from GitHub to nyc is broken" look the same.
-- Hourly checks can miss a problem shorter than the gap between runs.
+- Checks can miss a problem shorter than the gap between runs, and GitHub does not start every scheduled run.
 - The status page itself depends on nyc; the small fallback page on GitHub Pages is what works when nyc is down.

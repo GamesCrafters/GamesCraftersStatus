@@ -4,7 +4,7 @@ name: cleanup
 # daily.json and current.json are never touched.
 on:
   schedule:
-    - cron: '17 3 * * *'  # daily at 03:17 UTC (queues behind the 03:17 probe run; that is fine)
+    - cron: '17 3 * * *'  # daily at 03:17 UTC (shares a queue with the probe runs, so it may wait for one; that is fine)
   workflow_dispatch:
 
 permissions:

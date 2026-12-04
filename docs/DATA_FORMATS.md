@@ -120,7 +120,7 @@ Fields per component:
 - `firstStatus`: present only with `retried`. What the first check saw, kept so blips stay visible in the raw data.
 - `latencyMs`, `httpStatus`, `detail`: from the check that decided `status` (the retry, if there was one). `latencyMs` is `null` if there was no response; for `frontend` it is the sum of both requests.
 
-**Retry rule.** The schedule is hourly, so a bad check is confirmed inside the same run instead of waiting for the next one:
+**Retry rule.** Runs can be hours apart when GitHub skips scheduled slots, so a bad check is confirmed inside the same run instead of waiting for the next one:
 
 1. Run every check once, **one at a time**. (Measured on 2026-10-29: sent all at once, the requests slowed each other down 2–3×, which would make the latency numbers misleading. One at a time, a whole run takes about 2 s.)
 2. If any component is not `ok`, wait `retryDelaySeconds` (90) and check **only those components** again.
@@ -197,12 +197,12 @@ Per component, per UTC day, counting each run's final `status`.
 
 Rules:
 
-- `checks` = `ok` + `degraded` + `down`. A full day is 24 checks (hourly); fewer means GitHub skipped or delayed runs. Retries do not add checks: each run counts once, with its final `status`.
+- `checks` = `ok` + `degraded` + `down`. The schedule asks for 96 runs a day (every 15 minutes); GitHub starts only some of them, so the number varies from day to day. Retries do not add checks: each run counts once, with its final `status`.
 - **No data:** a missing day, or `checks: 0`, is drawn gray. Missed runs are never counted as `down`.
 - `worst`: the worst status that day. It sets the bar color: red if any `down`, else yellow if any `degraded`, else green.
 - **Uptime %** over a window = `(ok + degraded) / checks`, summed over the days in the window, skipping days with no data. Degraded counts as up.
 - Latency stats ignore probes with no response.
-- **Recompute:** every probe run rebuilds **today's** entry from today's raw files, so today's bar is at most one run (an hour) behind and self-heals after a failed run. Past days are never rewritten.
+- **Recompute:** every probe run rebuilds **today's** entry from today's raw files, so today's bar is at most one run behind and self-heals after a failed run. Past days are never rewritten.
 - `daily.json` keeps every day (about 100 KB per year).
 
 ## 5. Health endpoints on nyc (plan step 5.3, not deployed yet)
@@ -255,5 +255,5 @@ The probe and cleanup workflows share one `concurrency` group, so they never pus
 3. Bar color is the day's worst status. If that turns out too strict, switching to a downtime-percentage rule changes only the page's drawing, not the data.
 4. Every probe run recomputes today's `daily.json` entry; the separate job only cleans up raw files.
 5. Frontend markers, the instructions game and all four canaries are chosen and verified (section 1).
-6. The prober runs **hourly** and confirms a bad check by re-checking it once, 90 s later, in the same run. This replaces the earlier rule of two consecutive scheduled runs (which at an hourly schedule would add an hour of delay).
+6. The prober is scheduled **every 15 minutes** (changed from hourly on 2026-12-03, because GitHub was starting only about 3 hourly runs a day) and confirms a bad check by re-checking it once, 90 s later, in the same run. This replaces the earlier rule of two consecutive scheduled runs (which at an hourly schedule would add an hour of delay).
 7. *Later:* `recent.json` with the last 24 hours of per-probe latency (more useful with a finer schedule).

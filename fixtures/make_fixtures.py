@@ -181,8 +181,8 @@ def build(now):
             comps[cid]['lastFailure'] = {'at': nyc_day + 'T08:17:05Z', 'detail': 'ConnectTimeout'}
     sets['long-outage'] = (make_current(checked, comps), daily)
 
-    # Stale: all green, but the last run finished 8 hours ago (the pages warn after 5).
-    stale_at = checked - dt.timedelta(hours=8)
+    # Stale: all green, but the last run finished 16 hours ago (the pages warn after 12).
+    stale_at = checked - dt.timedelta(hours=16)
     daily = green_history(rng, stale_at)
     current = make_current(stale_at, all_ok_components(now, stale_at))
     daily_stale = {'updatedAt': iso(stale_at)}

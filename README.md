@@ -20,7 +20,35 @@ A GitHub Actions job checks each service through its public URL, the way a user 
 
 - [docs/HEALTH.md](docs/HEALTH.md): what is checked, what ok, degraded and down mean, how to change or debug a check
 - [docs/DATA_FORMATS.md](docs/DATA_FORMATS.md): the JSON files and the health endpoint responses
-- [docs/PLAN.md](docs/PLAN.md): design, operations and what comes next
+
+## Architecture
+
+```
+ GitHub Actions (probe workflow)       nyc.cs.berkeley.edu (unchanged)
+ ┌──────────────────────────┐          ┌──────────────────────────────────────────┐
+ │ prober (Python)          │─ HTTPS ─▶│ nginx                                    │
+ │  7 checks, retry,        │          │  ├─ /uni/           GamesmanUni           │
+ │  write JSON              │          │  └─ /universal/v1/  UWAPI                 │
+ └────────────┬─────────────┘          │        ├─ GamesmanClassic  :8083          │
+              │ git push               │        ├─ GamesmanOne      :8084          │
+              ▼                        │        ├─ GamesmanPuzzles  :9001          │
+ `data` branch of this repo            │        └─ GamesmanPy       :9004          │
+   current.json, daily.json, raw/      └──────────────────────────────────────────┘
+              │ read by the browser from raw.githubusercontent.com
+      ┌───────┴──────────────────────┐
+      ▼                              ▼
+ Uni status page (/uni/status)   Backup page (GitHub Pages, works when nyc is down)
+```
+
+## Operations
+
+- **`probe`:** scheduled every 15 minutes (`7,22,37,52 * * * *`) and runnable by hand. GitHub starts only some scheduled runs: on the earlier hourly schedule it started about 3 a day (Oct 30 to Dec 3). A run takes about 2 s, or about 4 minutes when nyc is unreachable.
+- **`cleanup`:** daily at 03:17 UTC; deletes raw files older than 30 days.
+- **`pages`:** publishes the backup page.
+- **Cost:** none. The repo is public, so Actions minutes are free.
+- **Load on nyc:** 8 small requests per run.
+- **Scheduled workflows can be disabled by GitHub** after 60 days without repository activity. Whether the data commits count as activity is not verified.
+- **Privacy:** the repo, its logs and its data are public. Store only status, latency, HTTP code and short fixed details.
 
 ## Run a check now
 

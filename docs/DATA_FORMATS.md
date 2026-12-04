@@ -227,9 +227,9 @@ The prober does not need these; once deployed they give better failure details.
 
 - `status` is only `ok` or `down`; the prober decides `degraded` from `latencyMs`.
 - Each backend: the solver's own `/health` must answer (any HTTP response), then the canary (same values as section 1) must match.
-- `detail`: `canary ok`, `canary mismatch: expected <value>/<remoteness>, got <value>/<remoteness>`, `canary returned no data`, `canary returned no moves`, `solver unreachable: <ErrorClass>`, `timeout after 50000 ms`, `check failed: <ErrorClass>`, `canary <game>/<variant> is not registered`.
+- `detail`: `canary ok`, `canary mismatch: expected <value>/<remoteness>, got <value>/<remoteness>` (or `got nothing`; unsafe values show as `unexpected`), `canary returned no data`, `canary returned no moves`, `solver unreachable: <ErrorClass>`, `timeout after 50000 ms`, `check failed: <ErrorClass>`, `canary <game>/<variant> is not registered`.
 
-**Solver `GET /health`** (localhost only, called by UWAPI): liveness only, always HTTP 200.
+**Solver `GET /health`** (called by UWAPI on localhost; Classic, Puzzles and Py are also public through nginx): liveness only, always HTTP 200.
 
 ```json
 { "status": "ok", "uptimeSeconds": 86400, "rssMb": 42.1, "timestamp": "2026-10-29T19:05:12Z" }

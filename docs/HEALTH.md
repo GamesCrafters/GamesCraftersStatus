@@ -23,7 +23,7 @@ A service is healthy when it **returns the right answer**, not when its process 
 
 | Layer | Lives in | Needs deploying to nyc? |
 |---|---|---|
-| Prober | GamesCraftersStatus `prober/` (not written yet) | No. It uses only public URLs, so it works without the layers below. |
+| Prober | GamesCraftersStatus `prober/` | No. It uses only public URLs, so it works without the layers below. |
 | UWAPI `/health/` | GamesCraftersUWAPI `health.py` | Yes (optional; adds failure reasons) |
 | Solver `/health` | each solver's server file | Yes (optional) |
 
@@ -77,7 +77,7 @@ Behavior:
 - Checks run on a long-lived thread pool (16 workers), not a `with` block, because leaving a `with` block waits for hung tasks, which would make one hung solver hang the endpoint.
 - `/games/health/` (check every variant) was removed from the public API: ~700 backend requests per call on an unauthenticated URL, and its timeouts could not fire. Checking many games belongs in a private nightly job (PLAN.md 5.4).
 
-`detail` strings: `canary ok`, `canary mismatch: expected win/7, got lose/3`, `canary returned no data`, `canary returned no moves`, `solver unreachable: <ErrorClass>`, `timeout after 50000 ms`, `check failed: <ErrorClass>`, `canary <game>/<variant> is not registered`.
+`detail` strings: `canary ok`, `canary mismatch: expected win/7, got lose/3` (or `got nothing`; a value that is not a short lowercase word or a whole number shows as `unexpected`, as in the prober), `canary returned no data`, `canary returned no moves`, `solver unreachable: <ErrorClass>`, `timeout after 50000 ms`, `check failed: <ErrorClass>`, `canary <game>/<variant> is not registered`.
 
 ## Solver `GET /health`
 
@@ -89,7 +89,7 @@ Liveness only, always HTTP 200, same shape in all four:
 
 GamesmanClassic also reports `gameProcesses` (game processes currently running; they start on demand and exit when idle) and accepts `/health/` and query strings. These endpoints were rewritten because the old ones reported `degraded` with HTTP 503 from the CPU and memory of the HTTP process only, which says nothing about whether solved data can be read.
 
-Solver ports are reachable only from nyc itself.
+UWAPI reaches the solvers on localhost. Classic, Puzzles and Py are also public through nginx (`/classic/health`, `/puzzles/health`, `/py/health`); One is reachable only from nyc itself.
 
 ## Troubleshooting
 

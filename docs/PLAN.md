@@ -126,7 +126,7 @@ Compact: only the overall status and one line per component show at first; a row
 ### Fallback page (in this repo, `site/index.html`)
 One plain HTML file that renders the overall banner and, for each component, the current status from `current.json` (same look as the Uni page: dot banner, one list with group labels, dot and status word, reason, since) plus the daily history strip from `daily.json`: 90 bars (30 on phones) with the uptime percentage and a hover/keyboard tooltip. Rows don't unfold and there is no latency chart. If `daily.json` can't be loaded, the rows show current status without a strip. It must work with nyc down. It is linked from the Uni page's footer and pinned in the team's channel.
 
-**Hosting:** the org has GitHub Pages disabled, so the file is hosted from a personal account's Pages (a copy of `site/index.html`, re-uploaded whenever it changes) until an org admin allows Pages for this repo. The link in Uni is `fallbackUrl` in `AppStatus.vue`.
+**Hosting:** GitHub Pages for this repo, at https://gamescrafters.github.io/GamesCraftersStatus/. The `pages` workflow publishes `site/` whenever it changes on `main`. The link in Uni is `fallbackUrl` in `AppStatus.vue`.
 
 ## 7. Data and storage
 
@@ -179,7 +179,7 @@ Work goes one step at a time. Every **[GO]** step is outward-facing (creates a r
 ### Phase 4: Ship on Uni
 - **4.1 [GO]** Open a PR to GamesmanUni, get review, merge.
 - **4.2 [GO] Deploy** to nyc the usual way (`yarn build`, copy `dist` to the server; needs whoever does Uni deploys). Confirm `https://nyc.cs.berkeley.edu/uni/status` works.
-- **4.3 [GO]** Enable GitHub Pages for the fallback page.
+- **4.3 [GO]** Enable GitHub Pages for the fallback page. *Done 2026-12-04:* published by the `pages` workflow.
 - **4.4** Announce to the team, and add a status badge or link to the GamesmanUni README.
 
 ### Phase 5: Later (each independent, in suggested order)

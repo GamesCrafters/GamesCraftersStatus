@@ -352,6 +352,15 @@
         "avgLatencyMs": 607,
         "p95LatencyMs": 927,
         "worst": "ok"
+      },
+      "2026-12-08": {
+        "checks": 1,
+        "ok": 1,
+        "degraded": 0,
+        "down": 0,
+        "avgLatencyMs": 934,
+        "p95LatencyMs": 934,
+        "worst": "ok"
       }
     },
     "api": {
@@ -704,6 +713,15 @@
         "down": 0,
         "avgLatencyMs": 242,
         "p95LatencyMs": 456,
+        "worst": "ok"
+      },
+      "2026-12-08": {
+        "checks": 1,
+        "ok": 1,
+        "degraded": 0,
+        "down": 0,
+        "avgLatencyMs": 134,
+        "p95LatencyMs": 134,
         "worst": "ok"
       }
     },
@@ -1058,6 +1076,15 @@
         "avgLatencyMs": 394,
         "p95LatencyMs": 531,
         "worst": "ok"
+      },
+      "2026-12-08": {
+        "checks": 1,
+        "ok": 1,
+        "degraded": 0,
+        "down": 0,
+        "avgLatencyMs": 364,
+        "p95LatencyMs": 364,
+        "worst": "ok"
       }
     },
     "solver-classic": {
@@ -1410,6 +1437,15 @@
         "down": 0,
         "avgLatencyMs": 185,
         "p95LatencyMs": 311,
+        "worst": "ok"
+      },
+      "2026-12-08": {
+        "checks": 1,
+        "ok": 1,
+        "degraded": 0,
+        "down": 0,
+        "avgLatencyMs": 116,
+        "p95LatencyMs": 116,
         "worst": "ok"
       }
     },
@@ -1764,6 +1800,15 @@
         "avgLatencyMs": 250,
         "p95LatencyMs": 384,
         "worst": "ok"
+      },
+      "2026-12-08": {
+        "checks": 1,
+        "ok": 1,
+        "degraded": 0,
+        "down": 0,
+        "avgLatencyMs": 176,
+        "p95LatencyMs": 176,
+        "worst": "ok"
       }
     },
     "solver-puzzles": {
@@ -2116,6 +2161,15 @@
         "down": 0,
         "avgLatencyMs": 175,
         "p95LatencyMs": 309,
+        "worst": "ok"
+      },
+      "2026-12-08": {
+        "checks": 1,
+        "ok": 1,
+        "degraded": 0,
+        "down": 0,
+        "avgLatencyMs": 105,
+        "p95LatencyMs": 105,
         "worst": "ok"
       }
     },
@@ -2470,8 +2524,17 @@
         "avgLatencyMs": 153,
         "p95LatencyMs": 235,
         "worst": "ok"
+      },
+      "2026-12-08": {
+        "checks": 1,
+        "ok": 1,
+        "degraded": 0,
+        "down": 0,
+        "avgLatencyMs": 112,
+        "p95LatencyMs": 112,
+        "worst": "ok"
       }
     }
   },
-  "updatedAt": "2026-12-07T22:47:14Z"
+  "updatedAt": "2026-12-08T07:55:31Z"
 }

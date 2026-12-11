@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-10T07:58:27Z",
+  "updatedAt": "2026-12-11T01:27:07Z",
   "overall": "ok",
   "groups": [
     {
@@ -35,8 +35,8 @@
       "group": "website",
       "status": "ok",
       "since": "2026-10-30T06:26:37Z",
-      "lastCheckedAt": "2026-12-10T07:58:23Z",
-      "latencyMs": 3367,
+      "lastCheckedAt": "2026-12-11T01:27:06Z",
+      "latencyMs": 343,
       "detail": "ok",
       "lastFailure": null,
       "lastStateChange": null
@@ -46,8 +46,8 @@
       "group": "api",
       "status": "ok",
       "since": "2026-10-30T06:26:37Z",
-      "lastCheckedAt": "2026-12-10T07:58:23Z",
-      "latencyMs": 303,
+      "lastCheckedAt": "2026-12-11T01:27:06Z",
+      "latencyMs": 145,
       "detail": "ok",
       "lastFailure": null,
       "lastStateChange": null
@@ -57,8 +57,8 @@
       "group": "api",
       "status": "ok",
       "since": "2026-10-30T06:26:37Z",
-      "lastCheckedAt": "2026-12-10T07:58:23Z",
-      "latencyMs": 452,
+      "lastCheckedAt": "2026-12-11T01:27:07Z",
+      "latencyMs": 371,
       "detail": "ok",
       "lastFailure": {
         "at": "2026-11-11T15:14:26Z",
@@ -71,8 +71,8 @@
       "group": "solvers",
       "status": "ok",
       "since": "2026-10-30T06:26:37Z",
-      "lastCheckedAt": "2026-12-10T07:58:24Z",
-      "latencyMs": 196,
+      "lastCheckedAt": "2026-12-11T01:27:07Z",
+      "latencyMs": 142,
       "detail": "ok",
       "lastFailure": null,
       "lastStateChange": null
@@ -82,8 +82,8 @@
       "group": "solvers",
       "status": "ok",
       "since": "2026-10-30T06:26:37Z",
-      "lastCheckedAt": "2026-12-10T07:58:24Z",
-      "latencyMs": 404,
+      "lastCheckedAt": "2026-12-11T01:27:07Z",
+      "latencyMs": 175,
       "detail": "ok",
       "lastFailure": null,
       "lastStateChange": null
@@ -93,8 +93,8 @@
       "group": "solvers",
       "status": "ok",
       "since": "2026-10-30T06:26:37Z",
-      "lastCheckedAt": "2026-12-10T07:58:24Z",
-      "latencyMs": 184,
+      "lastCheckedAt": "2026-12-11T01:27:07Z",
+      "latencyMs": 269,
       "detail": "ok",
       "lastFailure": null,
       "lastStateChange": null
@@ -104,8 +104,8 @@
       "group": "solvers",
       "status": "ok",
       "since": "2026-10-30T06:26:37Z",
-      "lastCheckedAt": "2026-12-10T07:58:27Z",
-      "latencyMs": 2616,
+      "lastCheckedAt": "2026-12-11T01:27:07Z",
+      "latencyMs": 131,
       "detail": "ok",
       "lastFailure": null,
       "lastStateChange": null

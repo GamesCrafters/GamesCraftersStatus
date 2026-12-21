@@ -471,11 +471,11 @@
         "worst": "ok"
       },
       "2026-12-21": {
-        "checks": 2,
-        "ok": 2,
+        "checks": 3,
+        "ok": 3,
         "degraded": 0,
         "down": 0,
-        "avgLatencyMs": 882,
+        "avgLatencyMs": 884,
         "p95LatencyMs": 912,
         "worst": "ok"
       }
@@ -950,11 +950,11 @@
         "worst": "ok"
       },
       "2026-12-21": {
-        "checks": 2,
-        "ok": 2,
+        "checks": 3,
+        "ok": 3,
         "degraded": 0,
         "down": 0,
-        "avgLatencyMs": 392,
+        "avgLatencyMs": 381,
         "p95LatencyMs": 427,
         "worst": "ok"
       }
@@ -1429,11 +1429,11 @@
         "worst": "ok"
       },
       "2026-12-21": {
-        "checks": 2,
-        "ok": 2,
+        "checks": 3,
+        "ok": 3,
         "degraded": 0,
         "down": 0,
-        "avgLatencyMs": 534,
+        "avgLatencyMs": 523,
         "p95LatencyMs": 581,
         "worst": "ok"
       }
@@ -1908,11 +1908,11 @@
         "worst": "ok"
       },
       "2026-12-21": {
-        "checks": 2,
-        "ok": 2,
+        "checks": 3,
+        "ok": 3,
         "degraded": 0,
         "down": 0,
-        "avgLatencyMs": 379,
+        "avgLatencyMs": 372,
         "p95LatencyMs": 449,
         "worst": "ok"
       }
@@ -2387,11 +2387,11 @@
         "worst": "ok"
       },
       "2026-12-21": {
-        "checks": 2,
-        "ok": 2,
+        "checks": 3,
+        "ok": 3,
         "degraded": 0,
         "down": 0,
-        "avgLatencyMs": 363,
+        "avgLatencyMs": 365,
         "p95LatencyMs": 446,
         "worst": "ok"
       }
@@ -2866,11 +2866,11 @@
         "worst": "ok"
       },
       "2026-12-21": {
-        "checks": 2,
-        "ok": 2,
+        "checks": 3,
+        "ok": 3,
         "degraded": 0,
         "down": 0,
-        "avgLatencyMs": 268,
+        "avgLatencyMs": 279,
         "p95LatencyMs": 330,
         "worst": "ok"
       }
@@ -3345,15 +3345,15 @@
         "worst": "ok"
       },
       "2026-12-21": {
-        "checks": 2,
-        "ok": 2,
+        "checks": 3,
+        "ok": 3,
         "degraded": 0,
         "down": 0,
-        "avgLatencyMs": 250,
+        "avgLatencyMs": 242,
         "p95LatencyMs": 296,
         "worst": "ok"
       }
     }
   },
-  "updatedAt": "2026-12-21T07:49:29Z"
+  "updatedAt": "2026-12-21T17:18:30Z"
 }

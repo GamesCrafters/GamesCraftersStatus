@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-25T21:42:18Z",
-  "overall": "ok",
+  "updatedAt": "2026-12-26T01:53:24Z",
+  "overall": "down",
   "groups": [
     {
       "id": "website",
@@ -35,8 +35,8 @@
       "group": "website",
       "status": "ok",
       "since": "2026-10-30T06:26:37Z",
-      "lastCheckedAt": "2026-12-25T21:42:17Z",
-      "latencyMs": 601,
+      "lastCheckedAt": "2026-12-26T01:51:53Z",
+      "latencyMs": 641,
       "detail": "ok",
       "lastFailure": null,
       "lastStateChange": null
@@ -46,8 +46,8 @@
       "group": "api",
       "status": "ok",
       "since": "2026-10-30T06:26:37Z",
-      "lastCheckedAt": "2026-12-25T21:42:17Z",
-      "latencyMs": 131,
+      "lastCheckedAt": "2026-12-26T01:51:53Z",
+      "latencyMs": 132,
       "detail": "ok",
       "lastFailure": null,
       "lastStateChange": null
@@ -55,24 +55,28 @@
     "instructions": {
       "name": "Game instructions",
       "group": "api",
-      "status": "ok",
-      "since": "2026-10-30T06:26:37Z",
-      "lastCheckedAt": "2026-12-25T21:42:17Z",
-      "latencyMs": 444,
-      "detail": "ok",
+      "status": "down",
+      "since": "2026-12-26T01:51:52Z",
+      "lastCheckedAt": "2026-12-26T01:53:24Z",
+      "latencyMs": 175,
+      "detail": "empty instructions",
       "lastFailure": {
-        "at": "2026-11-11T15:14:26Z",
+        "at": "2026-12-26T01:53:24Z",
         "detail": "empty instructions"
       },
-      "lastStateChange": null
+      "lastStateChange": {
+        "at": "2026-12-26T01:51:52Z",
+        "from": "ok",
+        "to": "down"
+      }
     },
     "solver-classic": {
       "name": "GamesmanClassic",
       "group": "solvers",
       "status": "ok",
       "since": "2026-10-30T06:26:37Z",
-      "lastCheckedAt": "2026-12-25T21:42:17Z",
-      "latencyMs": 117,
+      "lastCheckedAt": "2026-12-26T01:51:53Z",
+      "latencyMs": 118,
       "detail": "ok",
       "lastFailure": null,
       "lastStateChange": null
@@ -82,7 +86,7 @@
       "group": "solvers",
       "status": "ok",
       "since": "2026-10-30T06:26:37Z",
-      "lastCheckedAt": "2026-12-25T21:42:17Z",
+      "lastCheckedAt": "2026-12-26T01:51:53Z",
       "latencyMs": 179,
       "detail": "ok",
       "lastFailure": null,
@@ -93,8 +97,8 @@
       "group": "solvers",
       "status": "ok",
       "since": "2026-10-30T06:26:37Z",
-      "lastCheckedAt": "2026-12-25T21:42:18Z",
-      "latencyMs": 103,
+      "lastCheckedAt": "2026-12-26T01:51:53Z",
+      "latencyMs": 105,
       "detail": "ok",
       "lastFailure": null,
       "lastStateChange": null
@@ -104,8 +108,8 @@
       "group": "solvers",
       "status": "ok",
       "since": "2026-10-30T06:26:37Z",
-      "lastCheckedAt": "2026-12-25T21:42:18Z",
-      "latencyMs": 104,
+      "lastCheckedAt": "2026-12-26T01:51:53Z",
+      "latencyMs": 105,
       "detail": "ok",
       "lastFailure": null,
       "lastStateChange": null

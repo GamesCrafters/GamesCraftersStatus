@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "startedAt": "2026-12-27T02:06:55Z",
+  "components": {
+    "frontend": {
+      "status": "ok",
+      "latencyMs": 879,
+      "httpStatus": 200,
+      "detail": "ok"
+    },
+    "api": {
+      "status": "ok",
+      "latencyMs": 330,
+      "httpStatus": 200,
+      "detail": "ok"
+    },
+    "instructions": {
+      "status": "ok",
+      "latencyMs": 576,
+      "httpStatus": 200,
+      "detail": "ok",
+      "retried": true,
+      "firstStatus": "down"
+    },
+    "solver-classic": {
+      "status": "ok",
+      "latencyMs": 298,
+      "httpStatus": 200,
+      "detail": "ok"
+    },
+    "solver-one": {
+      "status": "ok",
+      "latencyMs": 291,
+      "httpStatus": 200,
+      "detail": "ok"
+    },
+    "solver-puzzles": {
+      "status": "ok",
+      "latencyMs": 291,
+      "httpStatus": 200,
+      "detail": "ok"
+    },
+    "solver-py": {
+      "status": "ok",
+      "latencyMs": 282,
+      "httpStatus": 200,
+      "detail": "ok"
+    }
+  }
+}
